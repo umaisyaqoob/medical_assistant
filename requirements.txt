@@ -1,0 +1,7 @@
+Django>=4.2
+djangorestframework
+python-dotenv
+openai==0.28
+django-crispy-forms
+django-widget-tweaks
+

@@ -1,0 +1,14 @@
+{% extends "app/base.html" %}
+{% block content %}
+  <div class="bg-white p-6 rounded shadow">
+    <h3 class="text-lg font-semibold">Treatment for {{ case.title }}</h3>
+    {% if treatment %}
+      <div class="mt-4 whitespace-pre-wrap">{{ treatment }}</div>
+    {% else %}
+      <div class="mt-4 text-gray-500">No treatment saved yet.</div>
+    {% endif %}
+    <div class="mt-4">
+      <a href="{% url 'chat' case.id %}" class="px-3 py-2 bg-indigo-600 text-white rounded">Back to Chat</a>
+    </div>
+  </div>
+{% endblock %}

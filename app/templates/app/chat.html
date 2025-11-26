@@ -1,0 +1,46 @@
+{% extends "app/base.html" %}
+{% block content %}
+  <div class="grid grid-cols-3 gap-6">
+    <div class="col-span-2 bg-white p-6 rounded shadow">
+      <h3 class="text-lg font-semibold">Chat — {{ case.title }}</h3>
+      <div class="mt-4 space-y-3 max-h-96 overflow-auto p-2 border rounded">
+        {% for m in messages %}
+          {% if m.sender == 'doctor' %}
+            <div class="text-right">
+              <div class="inline-block bg-blue-500 text-white px-3 py-2 rounded-lg">{{ m.text }}</div>
+              <div class="text-xs text-gray-500">{{ m.created_at|date:"Y-m-d H:i" }}</div>
+            </div>
+          {% else %}
+            <div class="text-left">
+              <div class="inline-block bg-gray-200 px-3 py-2 rounded-lg">{{ m.text|linebreaksbr }}</div>
+              <div class="text-xs text-gray-500">{{ m.created_at|date:"Y-m-d H:i" }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <form method="post" class="mt-4">
+        {% csrf_token %}
+        <textarea name="message" rows="3" class="w-full border rounded p-2" placeholder="Type patient symptoms or notes..."></textarea>
+        <button class="mt-2 px-4 py-2 bg-green-600 text-white rounded">Send to AI</button>
+      </form>
+    </div>
+
+    <div class="col-span-1">
+      <div class="bg-white p-4 rounded shadow">
+        <h4 class="font-semibold">Patient</h4>
+        <p class="text-sm">{{ case.patient.name }}</p>
+        <p class="text-xs text-gray-500">Created: {{ case.patient.created_at|date:"Y-m-d" }}</p>
+      </div>
+
+      <div class="bg-white p-4 rounded shadow mt-4">
+        <h4 class="font-semibold">Treatment Plan (auto-saved)</h4>
+        {% if treatment %}
+          <div class="mt-2 text-sm text-gray-700 whitespace-pre-wrap">{{ treatment }}</div>
+        {% else %}
+          <div class="text-sm text-gray-500 mt-2">No treatment plan yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endblock %}
