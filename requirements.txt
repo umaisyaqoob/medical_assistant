@@ -4,5 +4,5 @@ python-dotenv
 openai==0.28
 django-crispy-forms
 django-widget-tweaks
-
-django-widget-tweaks---
+--------------------afsdfsafsd
+django-widget-tweaks---fasdfsdaf
